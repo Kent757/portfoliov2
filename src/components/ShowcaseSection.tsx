@@ -16,7 +16,7 @@ export function ShowcaseSection({
   captionBlur,
   onSelectStage,
 }: ShowcaseSectionProps) {
-  const stage = SHOWCASE_STAGES[activeStage];
+  const stage = SHOWCASE_STAGES[activeStage] ?? SHOWCASE_STAGES[0];
 
   return (
     <section id="showcase" ref={showcaseRef} className="showcase-pin">
@@ -54,25 +54,64 @@ export function ShowcaseSection({
               {stage.sub}
             </p>
             <p className="caption-stack">{stage.stack.join(' · ')}</p>
+            {stage.liveUrl && (
+              <div className="caption-actions">
+                <a
+                  href={stage.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-primary caption-link-btn"
+                  aria-label={`Visit ${stage.title} live website`}
+                >
+                  <span>Visit live site</span>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 256 256"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <line
+                      x1="64"
+                      y1="192"
+                      x2="192"
+                      y2="64"
+                      stroke="currentColor"
+                      strokeWidth="22"
+                      strokeLinecap="round"
+                    />
+                    <polyline
+                      points="88 64 192 64 192 168"
+                      stroke="currentColor"
+                      strokeWidth="22"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </a>
+              </div>
+            )}
           </div>
 
-          <div
-            className="showcase-dots"
-            role="tablist"
-            aria-label="Featured Java projects"
-          >
-            {SHOWCASE_STAGES.map((item, i) => (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={activeStage === i}
-                className={`stage-dot${activeStage === i ? ' is-active' : ''}`}
-                aria-label={`View ${item.title}`}
-                onClick={() => onSelectStage(i)}
-              />
-            ))}
-          </div>
+          {SHOWCASE_STAGES.length > 1 && (
+            <div
+              className="showcase-dots"
+              role="tablist"
+              aria-label="Featured projects"
+            >
+              {SHOWCASE_STAGES.map((item, i) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeStage === i}
+                  className={`stage-dot${activeStage === i ? ' is-active' : ''}`}
+                  aria-label={`View ${item.title}`}
+                  onClick={() => onSelectStage(i)}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>

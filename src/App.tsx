@@ -3,20 +3,19 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { initHeroCanvas } from './webgl/heroCanvas';
-import { initSpecsCanvas } from './webgl/specsCanvas';
 import { ShowcaseSection } from './components/ShowcaseSection';
 import { ComparisonSection } from './components/ComparisonSection';
 import { ContactSection } from './components/ContactSection';
+import { CommissionsSection } from './components/CommissionsSection';
+import { DeveloperIdBadge } from './components/DeveloperIdBadge';
 import {
   AI_TOOLS,
   EDUCATION_ITEMS,
   HARDWARE_STACK,
-  HERO_MODES,
   type HeroModeId,
   SHOWCASE_STAGES,
   SOFTWARE_STACK,
   getStageIndexFromProgress,
-  getTotalJavaClasses,
 } from './data/portfolio';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -28,7 +27,6 @@ export default function App() {
   const [captionBlur, setCaptionBlur] = useState<boolean>(false);
 
   const heroCanvasRef = useRef<HTMLCanvasElement | null>(null);
-  const specsCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const heroStageRef = useRef<HTMLDivElement | null>(null);
   const tiltWrapRef = useRef<HTMLDivElement | null>(null);
   const shadowRef = useRef<HTMLDivElement | null>(null);
@@ -37,10 +35,6 @@ export default function App() {
   const bentoGridRef = useRef<HTMLDivElement | null>(null);
   const stageIdxRef = useRef<number>(0);
   const stageTimerRef = useRef<number | null>(null);
-
-  const currentMode =
-    HERO_MODES.find((m) => m.id === heroMode) ?? HERO_MODES[0];
-  const totalClasses = getTotalJavaClasses(SHOWCASE_STAGES);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -65,7 +59,6 @@ export default function App() {
     ).matches;
 
     const cleanupHeroGl = initHeroCanvas(heroCanvasRef.current);
-    const cleanupSpecsGl = initSpecsCanvas(specsCanvasRef.current);
 
     let lenis: InstanceType<typeof Lenis> | null = null;
     let lenisTicker: ((time: number) => void) | null = null;
@@ -131,16 +124,25 @@ export default function App() {
       const frames = frameRefs.current.filter(
         (el): el is HTMLElement => el !== null
       );
-      if (showcaseRef.current && frames.length === SHOWCASE_STAGES.length) {
+      if (
+        showcaseRef.current &&
+        frames.length > 1 &&
+        frames.length === SHOWCASE_STAGES.length
+      ) {
+        const wipeCount = frames.length - 1;
+        const tlDuration = wipeCount * 1.05 + 0.35;
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: showcaseRef.current,
             start: 'top top',
-            end: '+=280%',
+            end: `+=${wipeCount * 90}%`,
             pin: true,
             scrub: 0.65,
             onUpdate: (self: { progress: number }) => {
-              const nextIdx = getStageIndexFromProgress(self.progress);
+              const nextIdx = getStageIndexFromProgress(
+                self.progress,
+                frames.length
+              );
               if (nextIdx !== stageIdxRef.current) {
                 stageIdxRef.current = nextIdx;
                 setCaptionBlur(true);
@@ -157,17 +159,16 @@ export default function App() {
           },
         });
 
-        const wipeStarts = [0.25, 1.3, 2.35];
         frames.forEach((frame, i) => {
           if (i === 0) return;
           tl.fromTo(
             frame,
             { clipPath: 'inset(0 0 0 100%)' },
             { clipPath: 'inset(0 0 0 0%)', ease: 'none', duration: 0.8 },
-            wipeStarts[i - 1]
+            0.25 + (i - 1) * 1.05
           );
         });
-        tl.set({}, {}, 3.5);
+        tl.set({}, {}, tlDuration);
       }
 
       if (bentoGridRef.current) {
@@ -194,7 +195,6 @@ export default function App() {
         stageTimerRef.current = null;
       }
       cleanupHeroGl();
-      cleanupSpecsGl();
       gsapCtx.revert();
       if (tiltTicker) gsap.ticker.remove(tiltTicker);
       if (lenisTicker) gsap.ticker.remove(lenisTicker);
@@ -229,7 +229,10 @@ export default function App() {
       <header className="site-header" id="site-header">
         <div className="container header-inner">
           <a href="#hero" className="brand-lockup" aria-label="kent.dev Home">
-            <span className="brand-accent">kent</span>.dev
+            <span className="brand-orb" aria-hidden="true" />
+            <span>
+              <span className="brand-accent">kent</span>.dev
+            </span>
           </a>
 
           <nav className="header-nav" aria-label="Primary navigation">
@@ -241,6 +244,9 @@ export default function App() {
             </a>
             <a href="#craft" className="nav-link">
               Stack
+            </a>
+            <a href="#services" className="nav-link">
+              Services
             </a>
             <a href="#contact" className="nav-link">
               Contact
@@ -318,7 +324,10 @@ export default function App() {
 
           <div className="container hero-grid">
             <div className="hero-copy">
-              <p className="hero-kicker">Open to opportunities</p>
+              <p className="hero-kicker hero-status-badge">
+                <span className="status-dot" aria-hidden="true" />
+                Open to opportunities
+              </p>
               <h1 className="hero-title">
                 Hi, I'm <span className="hero-name-accent">Kent</span> John Paroni.
               </h1>
@@ -326,6 +335,11 @@ export default function App() {
               <p className="hero-sub">
                 BSIS student at CMDI Bay, Laguna. TESDA NC II passer. Java is
                 my language. Ambition has no year level.
+                <span className="hero-tag-row">
+                  <span className="hero-tag">Java</span>
+                  <span className="hero-tag">TESDA NC II</span>
+                  <span className="hero-tag">BSIS</span>
+                </span>
               </p>
 
               <div className="hero-actions">
@@ -362,55 +376,17 @@ export default function App() {
               </div>
             </div>
 
-            <div className="hero-stage" ref={heroStageRef} id="hero-stage">
-              <div
-                className="portrait-tilt-wrap"
-                ref={tiltWrapRef}
-                id="portrait-tilt-wrap"
-              >
-                <div className="portrait-frame" data-active-mode={heroMode}>
-                  <img
-                    src="/assets/portfolio/kent-human.jpg"
-                    alt="Kent John Paroni portrait in formal attire"
-                    className={`portrait-hero-img portrait-layer-human${
-                      heroMode === 'human' ? ' is-visible' : ''
-                    }`}
-                    id={heroMode === 'human' ? 'hero-portrait-img' : undefined}
-                    data-mode="human"
-                    referrerPolicy="no-referrer"
-                  />
-                  <img
-                    src="/assets/portfolio/kent-robot.jpg"
-                    alt="Kent John Paroni portrait in stylized robot mode"
-                    className={`portrait-hero-img portrait-layer-robot${
-                      heroMode === 'robot' || heroMode === 'blueprint'
-                        ? ' is-visible'
-                        : ''
-                    }${heroMode === 'blueprint' ? ' is-blueprint' : ''}`}
-                    id={heroMode !== 'human' ? 'hero-portrait-img' : undefined}
-                    data-mode={heroMode}
-                    referrerPolicy="no-referrer"
-                  />
-                  <div
-                    className={`portrait-scanline${
-                      heroMode === 'robot' ? ' is-scanning' : ''
-                    }`}
-                    aria-hidden="true"
-                  />
-                  <div className="portrait-scrim" aria-hidden="true" />
-                  <p className="portrait-caption">{currentMode.caption}</p>
-                </div>
-              </div>
-              <div
-                className="portrait-shadow"
-                ref={shadowRef}
-                aria-hidden="true"
+            <div className="hero-stage hero-stage-badge" ref={heroStageRef} id="hero-stage">
+              <DeveloperIdBadge
+                heroMode={heroMode}
+                tiltWrapRef={tiltWrapRef}
+                shadowRef={shadowRef}
               />
             </div>
           </div>
         </section>
 
-        {/* SECTION 2: Pinned 4-Chapter Java Project Showcase */}
+        {/* SECTION 2: Featured Project Showcase */}
         <ShowcaseSection
           showcaseRef={showcaseRef}
           frameRefs={frameRefs}
@@ -463,20 +439,17 @@ export default function App() {
               </article>
 
               <article className="bento-tile bento-bottom reveal-tile">
-                <canvas
-                  ref={specsCanvasRef}
-                  id="specs-gl-canvas"
-                  data-testid="specs-gl-canvas"
-                  className="specs-canvas"
+                <img
+                  src="/assets/aistudio/Gemini_Generated_Image_f7f8f80ffe77a109_bc921133.jpeg"
+                  alt=""
                   aria-hidden="true"
+                  className="bento-img bento-img-specs-bg"
                 />
-                <div className="bento-footer bento-footer-specs">
-                  <div>
-                    <h3 className="bento-title">{totalClasses} Classes</h3>
-                    <p className="bento-sub">MVC · DAO · JDBC architecture</p>
-                  </div>
-                  <span className="spec-meta">TESDA NC II</span>
-                </div>
+                <img
+                  src="/assets/aistudio/Gemini_Generated_Image_f7f8f80ffe77a109_bc921133.jpeg"
+                  alt="MVC, DAO, and JDBC Java architecture stacked glass layers with TESDA NC II badge"
+                  className="bento-img bento-img-specs"
+                />
               </article>
             </div>
 
@@ -530,7 +503,10 @@ export default function App() {
           </div>
         </section>
 
-        {/* SECTION 5: Split Contact Section (No Bag / Checkout Drawer) */}
+        {/* SECTION 5: Programming Commissions, Services & Tech Stack */}
+        <CommissionsSection />
+
+        {/* SECTION 6: Split Contact Section (No Bag / Checkout Drawer) */}
         <ContactSection />
       </main>
 

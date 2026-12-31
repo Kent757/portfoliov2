@@ -18,6 +18,7 @@ export interface ProjectStage {
   classes: number;
   sub: string;
   stack: string[];
+  liveUrl?: string;
 }
 
 export interface EducationEntry {
@@ -79,44 +80,37 @@ export const HERO_MODES: HeroModeMeta[] = [
 
 export const SHOWCASE_STAGES: ProjectStage[] = [
   {
-    id: 'skybank',
-    src: '/assets/portfolio/skybank-showcase.jpg',
-    alt: 'Dark slate studio workstation showing banking dashboard charts for SkyBank System',
-    title: 'SkyBank System',
-    meta: '43 Java classes · Admin + Client Dashboard',
-    classes: 43,
-    sub: 'Banking management desktop app with accounts, loans, transactions, reports, backup and recovery, and notifications.',
-    stack: ['Java', 'Swing', 'JDBC', 'MVC', 'DAO'],
+    id: 'carepoint',
+    src: '/assets/portfolio/carepoint-showcase.jpg',
+    alt: 'Modern clinic reception desk with cyan-lit queue monitor and tablet kiosk representing CarePoint',
+    title: 'CarePoint',
+    meta: 'Web App · DSA 2026 · Clinic Management',
+    classes: 0,
+    sub: 'Real-time clinic appointments, priority queue tracking, and role-based portals for patients, staff, and admins.',
+    stack: ['Web App', 'Priority Queue', 'Appointments', 'RBAC', 'DSA 2026'],
+    liveUrl: 'https://carepoint-kenjorn-dev.vercel.app',
   },
   {
-    id: 'mindanaolaw',
-    src: '/assets/portfolio/mindanaolaw-showcase.jpg',
-    alt: 'Architectural desk with brushed steel scales and ultrawide monitor representing MindanaoLaw Firm System',
-    title: 'MindanaoLaw Firm System',
-    meta: '70 Java classes · OAuth + Gmail API',
-    classes: 70,
-    sub: 'Law firm management with cases, clients, appointments, documents, invoices, attendance, audit trails, and OAuth2 integration.',
-    stack: ['Java', 'Swing', 'OAuth2', 'Gmail API', 'DAO'],
+    id: 'aerox-155',
+    src: '/assets/portfolio/aerox-showcase.jpg',
+    alt: 'Matte black 155cc sport automatic scooter with cyan rim lighting in a dark basalt studio representing Yamaha Aerox 155',
+    title: 'Yamaha Aerox 155',
+    meta: '3D Product Page · Interactive Configurator',
+    classes: 0,
+    sub: 'Sport scooter landing page featuring a 155cc VVA showcase, 5 colorway switches, and interactive configurator.',
+    stack: ['3D Landing', 'WebGL', 'Colorway Switcher', 'Configurator'],
+    liveUrl: 'https://remix-3d-product-landing-page-template-6786.ai.studio/',
   },
   {
-    id: 'bughaw',
-    src: '/assets/portfolio/bughaw-showcase.jpg',
-    alt: 'Specialty coffee counter with matte black POS kiosk terminal representing Bughaw Coffee Shop',
-    title: 'Bughaw Coffee Shop',
-    meta: '60 Java classes · Group Capstone',
-    classes: 60,
-    sub: 'POS and kiosk system with orders, stock, recipes, promos, loyalty, analytics, QR codes, and receipt printing.',
-    stack: ['Java', 'Swing', 'POS', 'QR Code', 'Gson'],
-  },
-  {
-    id: 'psytherapy',
-    src: '/assets/portfolio/psytherapy-showcase.jpg',
-    alt: 'Minimalist clinic desk with analytics monitor at twilight representing PsyTherapy System Management',
-    title: 'PsyTherapy System Management',
-    meta: '62 Java classes · Clinic Management',
-    classes: 62,
-    sub: 'Patient records, scheduling, attendance, role-based access, automated backups, and CSV/PDF reports for clinics.',
-    stack: ['Java', 'MariaDB', 'DAO', 'RBAC', 'PDF/CSV'],
+    id: 'material-flask',
+    src: '/assets/portfolio/material-flask-showcase.jpg',
+    alt: 'Matte olive-sage insulated stainless steel water flask on dark wet basalt overlooking twilight alpine peaks representing Material Flask',
+    title: 'Material Flask',
+    meta: '3D Product Page · Thermal Slider & Bag',
+    classes: 0,
+    sub: 'Insulated steel bottle landing page with 3 finishes, pinned 4-angle showcase, cold/hot slider, and order bag.',
+    stack: ['3D Landing', 'WebGL', 'ScrollTrigger', 'Comparison Slider'],
+    liveUrl: 'https://3d-product-eta.vercel.app',
   },
 ];
 
@@ -130,6 +124,8 @@ export const SOFTWARE_STACK = [
   'MySQL',
   'Git',
   'IntelliJ IDEA',
+  'VS Code',
+  'Antigravity',
 ];
 
 export const HARDWARE_STACK = [
@@ -204,6 +200,142 @@ export const AI_TOOLS: AiToolEntry[] = [
   },
 ];
 
+export interface SocialLinkEntry {
+  platform: string;
+  handle: string;
+  url: string;
+}
+
+export type CommissionServiceId =
+  | 'pos'
+  | 'management'
+  | 'ecommerce'
+  | 'booking'
+  | 'automation'
+  | 'directory'
+  | 'capstone'
+  | 'auth'
+  | 'video'
+  | 'fullstack';
+
+export type TechStackCategoryId = 'backend' | 'frontend' | 'database' | 'tools';
+
+export interface CommissionService {
+  id: CommissionServiceId;
+  code: string;
+  title: string;
+  detail: string;
+}
+
+export interface TechStackCategory {
+  id: TechStackCategoryId;
+  title: string;
+  items: string[];
+}
+
+export const COMMISSION_SERVICES: CommissionService[] = [
+  {
+    id: 'pos',
+    code: '01',
+    title: 'POS & Inventory Systems',
+    detail: 'Sales tracking, receipts, stock alerts, and daily reporting.',
+  },
+  {
+    id: 'management',
+    code: '02',
+    title: 'Management Systems',
+    detail: 'Clinic, school, salon, and HR record workflows.',
+  },
+  {
+    id: 'ecommerce',
+    code: '03',
+    title: 'Online Ordering & E-Commerce',
+    detail: 'Product catalogs, carts, delivery flow, and order status.',
+  },
+  {
+    id: 'booking',
+    code: '04',
+    title: 'Booking & Real-Time Appointments',
+    detail: 'Schedules, priority queues, and live slot updates.',
+  },
+  {
+    id: 'automation',
+    code: '05',
+    title: 'Workflow & AI Automation',
+    detail: 'Automated tasks, bots, and smart process pipelines.',
+  },
+  {
+    id: 'directory',
+    code: '06',
+    title: 'Directory, Tracking & Car Rental',
+    detail: 'Listings, availability calendars, and booking logs.',
+  },
+  {
+    id: 'capstone',
+    code: '07',
+    title: 'Capstone & Academic Projects',
+    detail: 'Clean documentation-ready builds tailored to your defense.',
+  },
+  {
+    id: 'auth',
+    code: '08',
+    title: 'Google Sign-In & Secure Auth',
+    detail: 'OAuth integration, protected routes, and role-based access.',
+  },
+  {
+    id: 'video',
+    code: '09',
+    title: 'Short-Form AI Video Editing',
+    detail: 'Motion graphics, cuts, and showcase reels.',
+  },
+  {
+    id: 'fullstack',
+    code: '10',
+    title: 'Custom Full-Stack Web Apps',
+    detail: 'End-to-end systems built around your exact requirements.',
+  },
+];
+
+export const TECH_STACK_CATEGORIES: TechStackCategory[] = [
+  {
+    id: 'backend',
+    title: 'Backend',
+    items: ['Node.js', 'Python (Django)', 'PHP (Laravel)', 'Java', 'C# / C++', 'VB.NET'],
+  },
+  {
+    id: 'frontend',
+    title: 'Frontend',
+    items: ['React', 'Vue.js', 'HTML5', 'CSS3', 'JavaScript', 'Tailwind CSS'],
+  },
+  {
+    id: 'database',
+    title: 'Database & Cloud',
+    items: ['MySQL', 'MongoDB', 'PostgreSQL', 'Firebase'],
+  },
+  {
+    id: 'tools',
+    title: 'Tools, Automation & Deployment',
+    items: [
+      'Vercel Hosting',
+      'Git / GitHub',
+      'VS Code',
+      'Antigravity',
+      'Docker',
+      'Web Automation / APIs',
+      'CapCut',
+      'AI Video Editing',
+      'Hostinger',
+    ],
+  },
+];
+
+export const COMMISSION_PILLARS = [
+  'Fast Turnaround',
+  'Clean Code',
+  'Secure Databases',
+  'Affordable Rates',
+];
+
 export const SOCIAL_LINKS: SocialLinkEntry[] = [
   {
     platform: 'TikTok',
@@ -226,16 +358,26 @@ export function getTotalJavaClasses(stages: ProjectStage[] = SHOWCASE_STAGES): n
   return stages.reduce((sum, stage) => sum + stage.classes, 0);
 }
 
+export function getJavaSystemCount(stages: ProjectStage[] = SHOWCASE_STAGES): number {
+  return stages.filter((stage) => stage.classes > 0).length;
+}
+
 export function clampSplitPct(pct: number): number {
   if (!Number.isFinite(pct)) return 50;
   return Math.max(0, Math.min(100, pct));
 }
 
-export function getStageIndexFromProgress(progress: number): number {
-  const t = Math.max(0, Math.min(1, progress)) * 3.5;
-  if (t >= 3.07) return 3;
-  if (t >= 2.02) return 2;
-  if (t >= 0.97) return 1;
+export function getStageIndexFromProgress(
+  progress: number,
+  totalStages: number = SHOWCASE_STAGES.length
+): number {
+  if (totalStages <= 1) return 0;
+  const maxT = (totalStages - 1) * 1.05 + 0.35;
+  const t = Math.max(0, Math.min(1, progress)) * maxT;
+  for (let i = totalStages - 1; i >= 1; i--) {
+    const threshold = 0.25 + (i - 1) * 1.05 + 0.72;
+    if (t >= threshold) return i;
+  }
   return 0;
 }
 
