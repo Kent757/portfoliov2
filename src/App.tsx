@@ -8,6 +8,7 @@ import { ComparisonSection } from './components/ComparisonSection';
 import { ContactSection } from './components/ContactSection';
 import { CommissionsSection } from './components/CommissionsSection';
 import { DeveloperIdBadge } from './components/DeveloperIdBadge';
+import { HeroTypedHeadline } from './components/HeroTypedHeadline';
 import {
   AI_TOOLS,
   EDUCATION_ITEMS,
@@ -15,6 +16,7 @@ import {
   type HeroModeId,
   SHOWCASE_STAGES,
   SOFTWARE_STACK,
+  getNextLivePortraitMode,
   getStageIndexFromProgress,
 } from './data/portfolio';
 
@@ -46,11 +48,22 @@ export default function App() {
     ).matches;
     if (prefersReduced) return;
 
-    const id = window.setInterval(() => {
-      setHeroMode((prev) => (prev === 'human' ? 'robot' : 'human'));
-    }, 2800);
+    let intervalId: number | null = null;
+    const startTimer = window.setTimeout(() => {
+      setHeroMode((prev) =>
+        getNextLivePortraitMode(prev === 'human' ? 'human' : 'robot')
+      );
+      intervalId = window.setInterval(() => {
+        setHeroMode((prev) =>
+          getNextLivePortraitMode(prev === 'human' ? 'human' : 'robot')
+        );
+      }, 2400);
+    }, 1000);
 
-    return () => window.clearInterval(id);
+    return () => {
+      window.clearTimeout(startTimer);
+      if (intervalId !== null) window.clearInterval(intervalId);
+    };
   }, []);
 
   useEffect(() => {
@@ -328,9 +341,7 @@ export default function App() {
                 <span className="status-dot" aria-hidden="true" />
                 Open to opportunities
               </p>
-              <h1 className="hero-title">
-                Hi, I'm <span className="hero-name-accent">Kent</span> John Paroni.
-              </h1>
+              <HeroTypedHeadline />
               <p className="hero-role">Java Developer · BSIS Student</p>
               <p className="hero-sub">
                 BSIS student at CMDI Bay, Laguna. TESDA NC II passer. Java is

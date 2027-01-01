@@ -112,6 +112,28 @@ export const SHOWCASE_STAGES: ProjectStage[] = [
     stack: ['3D Landing', 'WebGL', 'ScrollTrigger', 'Comparison Slider'],
     liveUrl: 'https://3d-product-eta.vercel.app',
   },
+  {
+    id: 'aegis-arm',
+    src: '/assets/portfolio/aegis-arm-showcase.jpg',
+    alt: 'Crimson and gold AI-powered bionic prosthetic arm with cyan core in dark studio representing Aegis Arm MK-V',
+    title: 'Aegis Arm MK-V',
+    meta: '3D Product Page · AI Bionic Prosthetic',
+    classes: 0,
+    sub: 'AI-powered prosthetic arm showcase featuring 5 custom finishes and an interactive 3D arm configurator.',
+    stack: ['3D Landing', 'AI Prosthetic', '5 Finishes', 'Interactive Configurator'],
+    liveUrl: 'https://kenjorn-ai-prosthetic.ai.studio',
+  },
+  {
+    id: 'supra-gtr',
+    src: '/assets/portfolio/supra-gtr-showcase.jpg',
+    alt: 'Matte gunmetal Toyota Supra GTR hybrid track coupe with swan-neck carbon wing in studio smoke representing SUPRA GTR',
+    title: 'Toyota Supra GTR',
+    meta: '3D Concept Page · Active Aero & Powertrain Lab',
+    classes: 0,
+    sub: '820 hp hybrid track coupe showcase with live downforce calculator, powertrain cutaway slider, and 3-trim configurator.',
+    stack: ['3D Concept', 'Active Aero Lab', 'Powertrain Cutaway', 'Configurator'],
+    liveUrl: 'https://kenjorn-supra-gtr.ai.studio',
+  },
 ];
 
 export const SOFTWARE_STACK = [
@@ -365,6 +387,85 @@ export function getJavaSystemCount(stages: ProjectStage[] = SHOWCASE_STAGES): nu
 export function clampSplitPct(pct: number): number {
   if (!Number.isFinite(pct)) return 50;
   return Math.max(0, Math.min(100, pct));
+}
+
+export const HERO_HEADLINE_PREFIX = "Hi, I'm ";
+export const HERO_HEADLINE_ACCENT = 'Kent';
+export const HERO_HEADLINE_SUFFIX = '\nJohn Paroni.';
+export const HERO_HEADLINE_FULL = `${HERO_HEADLINE_PREFIX}${HERO_HEADLINE_ACCENT}${HERO_HEADLINE_SUFFIX}`;
+
+export type TypewriterPhase = 'typing' | 'pauseFull' | 'deleting' | 'pauseEmpty';
+
+export interface HeroHeadlineParts {
+  prefix: string;
+  accent: string;
+  hasLineBreak: boolean;
+  line2: string;
+}
+
+export function splitHeroHeadlineTyped(charCount: number): HeroHeadlineParts {
+  const clamped = Math.max(0, Math.min(HERO_HEADLINE_FULL.length, Math.floor(charCount)));
+  const prefixEnd = HERO_HEADLINE_PREFIX.length;
+  const accentEnd = prefixEnd + HERO_HEADLINE_ACCENT.length;
+  const lineBreakIdx = accentEnd;
+
+  return {
+    prefix: HERO_HEADLINE_PREFIX.slice(0, Math.min(clamped, prefixEnd)),
+    accent:
+      clamped > prefixEnd
+        ? HERO_HEADLINE_ACCENT.slice(0, Math.min(clamped, accentEnd) - prefixEnd)
+        : '',
+    hasLineBreak: clamped > lineBreakIdx,
+    line2:
+      clamped > lineBreakIdx + 1
+        ? HERO_HEADLINE_FULL.slice(lineBreakIdx + 1, clamped)
+        : '',
+  };
+}
+
+export function getNextTypewriterStep(
+  charCount: number,
+  phase: TypewriterPhase,
+  totalLength: number = HERO_HEADLINE_FULL.length
+): { charCount: number; phase: TypewriterPhase; delayMs: number } {
+  const safeTotal = Math.max(1, Math.floor(totalLength));
+  const clamped = Math.max(0, Math.min(safeTotal, Math.floor(charCount)));
+
+  if (phase === 'typing') {
+    if (clamped < safeTotal) {
+      const nextCount = clamped + 1;
+      return {
+        charCount: nextCount,
+        phase: nextCount >= safeTotal ? 'pauseFull' : 'typing',
+        delayMs: nextCount >= safeTotal ? 2200 : 78,
+      };
+    }
+    return { charCount: safeTotal, phase: 'pauseFull', delayMs: 2200 };
+  }
+
+  if (phase === 'pauseFull') {
+    return { charCount: safeTotal, phase: 'deleting', delayMs: 36 };
+  }
+
+  if (phase === 'deleting') {
+    if (clamped > 0) {
+      const nextCount = clamped - 1;
+      return {
+        charCount: nextCount,
+        phase: nextCount <= 0 ? 'pauseEmpty' : 'deleting',
+        delayMs: nextCount <= 0 ? 420 : 36,
+      };
+    }
+    return { charCount: 0, phase: 'pauseEmpty', delayMs: 420 };
+  }
+
+  return { charCount: 1, phase: 'typing', delayMs: 78 };
+}
+
+export function getNextLivePortraitMode(
+  current: 'human' | 'robot'
+): 'human' | 'robot' {
+  return current === 'human' ? 'robot' : 'human';
 }
 
 export function getStageIndexFromProgress(

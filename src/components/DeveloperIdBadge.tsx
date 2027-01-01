@@ -111,65 +111,161 @@ export function DeveloperIdBadge({
             </div>
             <div className="lanyard-loop-collar" />
 
-            {/* Brushed metallic lobster clasp SVG */}
+            {/* 3D brushed-chrome swivel trigger snap clasp SVG */}
             <svg
               className="lanyard-clasp"
-              width="52"
-              height="68"
-              viewBox="0 0 52 68"
+              width="60"
+              height="78"
+              viewBox="0 0 64 82"
               fill="none"
             >
               <defs>
-                <linearGradient id="claspMetal" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#e8eff6" />
-                  <stop offset="45%" stopColor="#8fa0b2" />
-                  <stop offset="78%" stopColor="#cdd8e3" />
-                  <stop offset="100%" stopColor="#566779" />
+                <linearGradient id="claspChromeBody" x1="11" y1="0" x2="53" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#495a6d" />
+                  <stop offset="22%" stopColor="#dce7f2" />
+                  <stop offset="46%" stopColor="#ffffff" />
+                  <stop offset="74%" stopColor="#8fa2b6" />
+                  <stop offset="100%" stopColor="#354454" />
+                </linearGradient>
+                <linearGradient id="claspChromeVert" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#f3f8fd" />
+                  <stop offset="45%" stopColor="#a9bccf" />
+                  <stop offset="100%" stopColor="#3b4b5c" />
+                </linearGradient>
+                <linearGradient id="claspBevel" x1="16" y1="28" x2="48" y2="70" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#ffffff" />
+                  <stop offset="38%" stopColor="#b8cae0" />
+                  <stop offset="72%" stopColor="#6c8096" />
+                  <stop offset="100%" stopColor="#2a3848" />
+                </linearGradient>
+                <linearGradient id="claspRingGrad" x1="22" y1="62" x2="42" y2="79" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#ffffff" />
+                  <stop offset="45%" stopColor="#a6b9cc" />
+                  <stop offset="100%" stopColor="#394959" />
                 </linearGradient>
               </defs>
-              {/* Top flat metal bracket */}
+
+              {/* Top metallic buckle clamp gripping converged strap ends */}
               <rect
                 x="11"
-                y="2"
-                width="30"
-                height="12"
-                rx="3"
-                fill="url(#claspMetal)"
-                stroke="#3f4e5e"
+                y="3"
+                width="42"
+                height="14"
+                rx="4.2"
+                fill="url(#claspChromeBody)"
+                stroke="#253241"
                 strokeWidth="1.2"
               />
-              {/* Swivel collar */}
               <rect
-                x="21"
-                y="14"
-                width="10"
-                height="10"
+                x="13.5"
+                y="5.2"
+                width="37"
+                height="3.2"
+                rx="1.6"
+                fill="rgba(255, 255, 255, 0.56)"
+              />
+              {/* Bottom tapered bezel of buckle clamp */}
+              <path
+                d="M15 17H49L43.5 23H20.5L15 17Z"
+                fill="url(#claspChromeVert)"
+                stroke="#253241"
+                strokeWidth="1.15"
+                strokeLinejoin="round"
+              />
+
+              {/* Cylindrical 3D swivel collar barrel */}
+              <rect
+                x="24.5"
+                y="22"
+                width="15"
+                height="9.5"
                 rx="3"
-                fill="url(#claspMetal)"
-                stroke="#3f4e5e"
+                fill="url(#claspChromeBody)"
+                stroke="#253241"
                 strokeWidth="1.1"
               />
-              {/* Main lobster hook body */}
+              <line
+                x1="26"
+                y1="26.8"
+                x2="38"
+                y2="26.8"
+                stroke="#2b3a4a"
+                strokeWidth="1"
+                opacity="0.7"
+              />
+
+              {/* Swivel neck + upper hinge shoulder */}
               <path
-                d="M22 24 C14 28, 12 41, 16 50 C19 57, 25 60, 29 58 C34 55, 36 47, 34 40 L30 42 C31 46, 30 51, 27 53 C24 54, 21 52, 19.5 47.5 C17.5 41, 19 31, 26 27 Z"
-                fill="url(#claspMetal)"
-                stroke="#3f4e5e"
+                d="M24.5 31.5H39.5C41 31.5 41.5 33.5 40.5 36.2L38.5 39H25.5L23.5 36.2C22.5 33.5 23 31.5 24.5 31.5Z"
+                fill="url(#claspChromeBody)"
+                stroke="#253241"
                 strokeWidth="1.1"
               />
-              {/* Gate lever */}
+
+              {/* Spring-loaded curved trigger gate flush-seated behind/into hook nose */}
               <path
-                d="M28 24 L37 31 L34 39 L28 34 Z"
-                fill="url(#claspMetal)"
-                stroke="#3f4e5e"
+                d="M36 35.8C40.5 37.8 44.8 41.6 45.4 48.2C45.5 49.4 44.6 50.6 43.2 50.6L40.4 50.2C40.4 45.6 38 41.8 34.4 39.6L36 35.8Z"
+                fill="url(#claspChromeBody)"
+                stroke="#253241"
+                strokeWidth="1.1"
+                strokeLinejoin="round"
+              />
+              {/* Subtle ergonomic thumb push ridge */}
+              <path
+                d="M42.8 40.4L46.4 41.8C47.1 42.1 47.4 42.9 47.1 43.6C46.8 44.3 46 44.6 45.3 44.3L43.2 43.6"
+                fill="url(#claspChromeBody)"
+                stroke="#253241"
+                strokeWidth="1.05"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+
+              {/* Solid continuous 3D lobster hook spine closing smoothly onto gate tip */}
+              <path
+                d="M28.2 35.8C19.2 39.6 16.5 50.8 20 59.2C22.8 65.8 28.8 68.5 34.5 67.6C40.8 66.6 45.5 60.8 45.5 52.8C45.5 50.2 44.9 48.2 43.5 46.8C42.2 45.6 40.2 46.2 39.8 47.8C39.6 49.2 40.4 51.2 40.2 53.5C39.9 58 36.8 61.8 32.8 62.2C28.8 62.6 25.4 60.2 24.1 56C22.4 50.6 24.6 43 31 39.4L28.2 35.8Z"
+                fill="url(#claspBevel)"
+                stroke="#253241"
+                strokeWidth="1.15"
+                strokeLinejoin="round"
+              />
+              {/* Specular 3D chrome highlight along outer hook spine */}
+              <path
+                d="M26.2 39.4C20.4 43.6 18.6 51.6 21.6 58.2C23.8 62.9 27.8 65.2 32.2 65"
+                stroke="rgba(255, 255, 255, 0.74)"
+                strokeWidth="1.45"
+                strokeLinecap="round"
+              />
+
+              {/* Hinge rivet pin */}
+              <circle
+                cx="36.2"
+                cy="36.8"
+                r="2.1"
+                fill="#e8f1fa"
+                stroke="#253241"
                 strokeWidth="1"
               />
-              {/* Bottom steel ring connecting into badge sleeve slot */}
+
+              {/* Interlocking 3D steel split ring seated into badge slot */}
               <circle
-                cx="26"
-                cy="58"
-                r="6.5"
-                stroke="url(#claspMetal)"
-                strokeWidth="3.2"
+                cx="32"
+                cy="70.5"
+                r="7.4"
+                stroke="#253241"
+                strokeWidth="4.6"
+              />
+              <circle
+                cx="32"
+                cy="70.5"
+                r="7.4"
+                stroke="url(#claspRingGrad)"
+                strokeWidth="2.8"
+              />
+              <path
+                d="M25.6 68.4A7.4 7.4 0 0 1 38.4 68.4"
+                stroke="rgba(255, 255, 255, 0.8)"
+                strokeWidth="1.1"
+                strokeLinecap="round"
               />
             </svg>
           </div>
@@ -192,9 +288,7 @@ export function DeveloperIdBadge({
                 <img
                   src="/assets/portfolio/kent-human.jpg"
                   alt="Kent John Paroni portrait in formal attire"
-                  className={`portrait-hero-img portrait-layer-human${
-                    heroMode === 'human' ? ' is-visible' : ''
-                  }`}
+                  className="portrait-hero-img portrait-layer-human is-visible"
                   id={heroMode === 'human' ? 'hero-portrait-img' : undefined}
                   data-mode="human"
                   referrerPolicy="no-referrer"
@@ -210,12 +304,6 @@ export function DeveloperIdBadge({
                   id={heroMode !== 'human' ? 'hero-portrait-img' : undefined}
                   data-mode={heroMode}
                   referrerPolicy="no-referrer"
-                />
-                <div
-                  className={`portrait-scanline${
-                    heroMode === 'robot' ? ' is-scanning' : ''
-                  }`}
-                  aria-hidden="true"
                 />
               </div>
 
